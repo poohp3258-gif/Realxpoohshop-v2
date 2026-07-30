@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REALXPOOH SHOP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            /* ใช้พื้นหลังแบบภาพแนวสตรีท/มอเตอร์സൈค์มืดๆ ตามตัวอย่าง */
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1000&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            padding-bottom: 60px;
+        }
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(20, 20, 20, 0.9);
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #ffffff;
+        }
+        .logo-box {
+            background: #000;
+            border: 1px solid #444;
+            padding: 4px 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ff3333;
+            border-radius: 4px;
+        }
+        .menu-icon {
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Banner */
+        .banner-container {
+            padding: 15px;
+        }
+        .banner {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #444;
+            background: rgba(15, 15, 15, 0.8);
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+        .banner h1 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .banner h1 span {
+            color: #ff3333;
+        }
+        .banner p {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Buttons Action */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            padding: 0 15px;
+            margin-bottom: 25px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-all {
+            background-color: rgba(40, 40, 40, 0.9);
+            color: #fff;
+            border: 1px solid #555;
+        }
+        .btn-topup {
+            background-color: #ff3333;
+            color: #fff;
+        }
+
+        /* Category Section */
+        .section-title {
+            padding: 0 15px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .categories {
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .cat-card {
+            background: linear-gradient(90deg, rgba(30,30,30,0.95), rgba(15,15,15,0.95));
+            border: 1px solid #444;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            transition: 0.2s;
+        }
+        .cat-card:active {
+            transform: scale(0.98);
+            border-color: #ff3333;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .product-card {
+            background-color: rgba(22, 22, 22, 0.9);
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-body {
+            padding: 12px;
+        }
+        .product-name {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        .product-price {
+            color: #ff3333;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .product-stock {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        .btn-buy {
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Footer Info Bar */
+        .footer-bar {
+            background-color: rgba(18, 18, 18, 0.95);
+            border-top: 1px solid #333;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .online-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #00ffcc;
+            font-weight: bold;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00ffcc;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #00ffcc;
+        }
+        .support-btn {
+            background: #222;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #444;
+            text-decoration: none;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo-area">
+            <div class="logo-box">RX</div>
+            <span>REALXPOOH SHOP</span>
+        </div>
+        <div class="menu-icon">☰</div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner-container">
+        <div class="banner">
+            <h1>ยินดีต้อนรับสู่ <span>REALXPOOH SHOP</span></h1>
+            <p>บริการเติมเกมและโปรแกรมสุดคุ้ม ปลอดภัย 100%</p>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-all">📁 ดูสินค้าทั้งหมด</button>
+        <button class="btn btn-topup">💳 เติมเงิน</button>
+    </div>
+
+    <!-- หมวดหมู่สินค้า -->
+    <div class="section-title">🏷️ หมวดหมู่แนะนำ</div>
+    <div class="categories">
+        <div class="cat-card">ไอดีไก่โค้ด เลเวล 30 - โค้ด TH</div>
+        <div class="cat-card">PROXY FF - AD</div>
+        <div class="cat-card">PRO FREE FIRE - ANDROID</div>
+        <div class="cat-card">PROXY FREE FIRE - IOS</div>
+    </div>
+
+    <!-- รายการสินค้าตัวอย่าง -->
+    <div class="section-title">🔥 สินค้าขายดี</div>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-body">
+                <div class="product-name">PROXY UID IOS</div>
+                <div class="product-price">฿25 - ฿350</div>
+                <div class="product-stock">คงเหลือ 185</div>
+                <button class="btn-buy">⚡ เข้าสู่ระบบ</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-body">
+                <div class="product-name">IDENTIC PRO</div>
+                <div class="product-price">฿80 - ฿600</div>
+                <div class="product-stock">คงเหลือ 11</div>
+                <button class="btn-buy">⚡ เข้าสู่ระบบ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แถบด้านล่าง (Online & ติดต่อ) -->
+    <div class="footer-bar">
+        <div class="online-status">
+            <div class="dot"></div> ONLINE
+        </div>
+        <a href="#" class="support-btn">💬 แจ้งร้านค้าติดต่อเรา</a>
+    </div>
+
+</body>
+</html>
